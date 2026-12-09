@@ -68,3 +68,28 @@ def run_engine():
 
 if __name__ == '__main__':
     run_engine()
+import threading
+from flask import Flask
+import os
+import time
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Habibi Trading Bot is Online!"
+
+# Aapka trading logic yahan shuru hoga
+def run_trading_bot():
+    while True:
+        print("Bot is scanning market...")
+        # Yahan apna trading logic chalayein
+        time.sleep(60) 
+
+if __name__ == '__main__':
+    # Bot ko background mein shuru karein
+    threading.Thread(target=run_trading_bot).start()
+    
+    # Render ke liye zaroori port binding
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port)

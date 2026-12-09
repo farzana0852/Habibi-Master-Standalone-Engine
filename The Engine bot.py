@@ -4,10 +4,10 @@ import requests
 import pandas as pd
 
 # --- CONFIG ---
-TELEGRAM_BOT_TOKEN = "AAP_KA_BOT_TOKEN"
-TELEGRAM_CHAT_ID = "AAP_KI_CHAT_ID"
+TELEGRAM_BOT_TOKEN = "9244619438:AAFlYaR2AErmZw-hwXcTd2UtDvEv72j8XfE"
+TELEGRAM_CHAT_ID = "1499069680"
 SYMBOL = "BTC/USDT"  # Aap yahan market change kar sakte hain
-TIMEFRAME = '15m'
+TIMEFRAME = '1H'
 
 # Exchange Setup (BingX example)
 exchange = ccxt.bingx()
@@ -64,7 +64,7 @@ def run_engine():
             time.sleep(60) # Har minute check karega
         except Exception as e:
             print(f"Error: {e}")
-            time.sleep(10)
+            time.sleep(5)
 
 if __name__ == '__main__':
     run_engine()

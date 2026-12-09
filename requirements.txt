@@ -2,3 +2,5 @@ ccxt
 requests
 pandas
 flask
+yfinance
+gunicorn
